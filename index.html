@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple, responsive task manager built with HTML, CSS and JavaScript.">
+  <title>TaskFlow | Personal Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="TaskFlow home"><span class="brand-mark">✓</span> TaskFlow</a>
+      <span class="today" id="today"></span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+      <h1>Make today<br><span>count.</span></h1>
+      <p class="subtitle">A little progress every day adds up.</p>
+    </section>
+
+    <section class="task-panel" aria-label="Task manager">
+      <form id="task-form" class="task-form">
+        <label class="sr-only" for="task-input">New task</label>
+        <input id="task-input" type="text" maxlength="100" placeholder="What needs to get done?" autocomplete="off" required>
+        <button type="submit" class="add-button">Add task <span aria-hidden="true">+</span></button>
+      </form>
+
+      <div class="summary">
+        <div><span class="summary-number" id="remaining-count">0</span><span class="summary-label">tasks left</span></div>
+        <div class="progress-track" aria-label="Task completion progress"><div id="progress-fill" class="progress-fill"></div></div>
+        <span id="progress-text" class="progress-text">0% complete</span>
+      </div>
+
+      <div class="list-heading">
+        <h2>My tasks</h2>
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button type="button" class="filter active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter" data-filter="active" aria-pressed="false">Active</button>
+          <button type="button" class="filter" data-filter="completed" aria-pressed="false">Completed</button>
+        </div>
+      </div>
+
+      <ul id="task-list" class="task-list" aria-live="polite"></ul>
+      <p id="empty-state" class="empty-state">No tasks here yet. Add one above to get started.</p>
+      <div class="panel-footer">
+        <span id="total-count">0 tasks</span>
+        <button id="clear-completed" class="clear-button" type="button">Clear completed</button>
+      </div>
+    </section>
+
+    <footer>Built with HTML, CSS &amp; JavaScript <span>·</span> Your tasks stay on this device</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
